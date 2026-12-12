@@ -1,0 +1,50 @@
+.witzleb-admin-box .witzleb-grid-4 {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+	gap: 12px;
+	margin: 12px 0 16px 0;
+}
+
+.witzleb-admin-box .witzleb-field {
+	margin: 16px 0;
+}
+
+.witzleb-group-card {
+	background: #f9f9f9;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 12px;
+	margin-bottom: 12px;
+}
+
+.witzleb-group-header {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin-bottom: 10px;
+}
+
+.witzleb-group-header input {
+	flex: 1;
+	font-weight: 600;
+}
+
+.witzleb-ingredient-row {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin-bottom: 6px;
+}
+
+.witzleb-ingredient-row .witzleb-amount {
+	width: 110px;
+	flex-shrink: 0;
+}
+
+.witzleb-ingredient-row .witzleb-name {
+	flex: 1;
+}
+
+.witzleb-group-actions {
+	margin-top: 8px;
+}

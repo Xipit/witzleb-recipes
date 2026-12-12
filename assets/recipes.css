@@ -1,0 +1,228 @@
+/* Witzleb Recipes - Ported from jekyll-theme-recipe, scoped cleanly to .witzleb-recipe */
+
+.witzleb-recipe {
+	--wr-accent: #ff4e4e;
+	--wr-muted: #767676;
+}
+
+.witzleb-recipe .take-me {
+	margin: 0 0 1.25rem 0;
+}
+
+.witzleb-recipe .witzleb-button {
+	display: inline-block;
+	padding: 6px 14px;
+	border: 1px solid currentColor;
+	text-decoration: none;
+	font-size: 0.9em;
+	transition: opacity 0.2s ease;
+}
+
+.witzleb-recipe .witzleb-button:hover {
+	opacity: 0.75;
+}
+
+.witzleb-recipe .recipe-body {
+	margin-bottom: 1.5rem;
+}
+
+/* Overview bar: Servings + Prep + Cook */
+.witzleb-recipe .recipe-overview {
+	padding: 0;
+	margin: 0 0 1.75rem 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 1.5rem;
+	align-items: center;
+}
+
+.witzleb-recipe .recipe-overview li {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.witzleb-recipe .recipe-overview svg {
+	fill: currentColor;
+	flex-shrink: 0;
+}
+
+.witzleb-recipe .recipe-overview input[type="number"] {
+	width: 58px;
+	background-color: currentColor;
+	color: inherit;
+	border: 1px solid currentColor;
+	padding: 3px 6px;
+	box-sizing: border-box;
+	font-size: inherit;
+	font-weight: 600;
+	background: transparent;
+	border-radius: 2px;
+}
+
+.witzleb-recipe .recipe-overview input[type="number"]:focus {
+	outline: 2px solid var(--wr-accent);
+	outline-offset: 1px;
+}
+
+.witzleb-recipe .recipe-overview label {
+	display: inline;
+	cursor: pointer;
+	margin-left: 4px;
+}
+
+/* Two-column layout on desktop, stacked on mobile */
+.witzleb-recipe .recipe-contents {
+	display: block;
+}
+
+@media (min-width: 900px) {
+	.witzleb-recipe .recipe-contents {
+		display: flex;
+		align-items: flex-start;
+		gap: 43px;
+	}
+
+	.witzleb-recipe .recipe-contents .ingredients {
+		flex: 0 0 270px;
+	}
+
+	.witzleb-recipe .recipe-contents .directions {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+}
+
+.witzleb-recipe .recipe-contents h2 {
+	margin-top: 0;
+	margin-bottom: 0.75rem;
+	font-size: 1.4em;
+}
+
+.witzleb-recipe .ingredients h2 + h2,
+.witzleb-recipe .ingredients table + h2,
+.witzleb-recipe .ingredients .ingredients-table + h2 {
+	margin-top: 2rem;
+}
+
+.witzleb-recipe .ingredient-group-title {
+	margin: 1rem 0 0.25rem 0;
+}
+
+/* Ingredients table */
+.witzleb-recipe .ingredients-table {
+	border-collapse: collapse;
+	border: none;
+	width: 100%;
+	margin: 0 0 0.75rem 0;
+}
+
+.witzleb-recipe .ingredients-table tr {
+	vertical-align: top;
+	border: none;
+	background: transparent;
+}
+
+.witzleb-recipe .ingredients-table td {
+	border: none;
+	padding: 2px 4px 2px 0;
+	line-height: 1.6;
+}
+
+.witzleb-recipe .ingredients-table td:first-of-type {
+	white-space: nowrap;
+	padding-right: 8px;
+}
+
+.witzleb-recipe .ingredients-table td:first-of-type::before {
+	content: "»";
+	color: var(--wr-accent);
+	padding-right: 0.45em;
+}
+
+.witzleb-recipe .ingredients-table em {
+	color: var(--wr-muted);
+	font-style: normal;
+}
+
+/* Utensils list */
+.witzleb-recipe .utensils-list {
+	padding: 0;
+	margin: 0 0 1.5rem 0;
+}
+
+.witzleb-recipe .utensils-list li {
+	list-style-type: none;
+	line-height: 1.6;
+	margin-bottom: 2px;
+}
+
+.witzleb-recipe .utensils-list li::before {
+	content: "»";
+	color: var(--wr-accent);
+	padding-right: 0.45em;
+}
+
+/* Directions with red square step counters */
+.witzleb-recipe .directions ol {
+	padding: 0;
+	margin: 0.5rem 0 1.5rem 0;
+	counter-reset: step-counter;
+}
+
+.witzleb-recipe .directions ol li {
+	counter-increment: step-counter;
+	list-style-type: none;
+	position: relative;
+	margin-left: 34px;
+	line-height: 1.7;
+}
+
+.witzleb-recipe .directions ol li + li {
+	margin-top: 18px;
+}
+
+.witzleb-recipe .directions ol li::before {
+	content: counter(step-counter);
+	background-color: var(--wr-accent);
+	color: #ffffff;
+	font-size: 0.75em;
+	font-weight: 700;
+	position: absolute;
+	left: -34px;
+	top: 2px;
+	width: 24px;
+	height: 24px;
+	line-height: 24px;
+	text-align: center;
+}
+
+.witzleb-recipe .directions img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin: 12px 0;
+}
+
+/* Clean print layout */
+@media print {
+	.witzleb-recipe .take-me {
+		display: none;
+	}
+
+	.witzleb-recipe .recipe-contents {
+		display: flex;
+		gap: 32px;
+	}
+
+	.witzleb-recipe .recipe-contents .ingredients {
+		flex: 0 0 240px;
+	}
+
+	.witzleb-recipe .recipe-contents .directions {
+		flex: 1 1 auto;
+	}
+}
