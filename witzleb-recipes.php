@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Witzleb Recipes
  * Description: Custom Recipe post type, visual editor fields, Jekyll-style 2-column recipe layout, and live portion scaling.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: Hanno Witzleb
  * Text Domain: witzleb-recipes
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WITZLEB_RECIPES_VERSION', '1.1.0' );
+define( 'WITZLEB_RECIPES_VERSION', '1.1.1' );
 define( 'WITZLEB_RECIPES_URL', plugin_dir_url( __FILE__ ) );
 
 /**
