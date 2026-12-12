@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Witzleb Recipes
  * Description: Custom Recipe post type, visual editor fields, Jekyll-style 2-column recipe layout, and live portion scaling.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: Hanno Witzleb
  * Text Domain: witzleb-recipes
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WITZLEB_RECIPES_VERSION', '1.0.0' );
+define( 'WITZLEB_RECIPES_VERSION', '1.1.0' );
 define( 'WITZLEB_RECIPES_URL', plugin_dir_url( __FILE__ ) );
 
 /**
@@ -55,7 +55,7 @@ function witzleb_register_recipe_post_type() {
 				'not_found_in_trash' => 'No recipes found in Trash.',
 			),
 			'public'        => true,
-			'has_archive'   => true,
+			'has_archive'   => false,
 			'rewrite'       => array( 'slug' => 'recipes' ),
 			'menu_icon'     => 'dashicons-carrot',
 			'menu_position' => 5,
@@ -395,3 +395,158 @@ function witzleb_recipes_render_content( $content ) {
 	return ob_get_clean();
 }
 add_filter( 'the_content', 'witzleb_recipes_render_content', 20 );
+
+/**
+ * 5. Shortcode [witzleb_recipes] — Categorized Recipe Card Grid (Preview Image + Title + Intro).
+ *
+ * Usage:
+ *   [witzleb_recipes]
+ *   [witzleb_recipes category="kuchen"]
+ *   [witzleb_recipes show_nav="false"]
+ */
+function witzleb_recipes_index_shortcode( $atts ) {
+	$atts = shortcode_atts(
+		array(
+			'category' => '',
+			'show_nav' => 'true',
+		),
+		$atts,
+		'witzleb_recipes'
+	);
+
+	wp_enqueue_style(
+		'witzleb-recipes-style',
+		WITZLEB_RECIPES_URL . 'assets/recipes.css',
+		array(),
+		WITZLEB_RECIPES_VERSION
+	);
+
+	$term_args = array(
+		'taxonomy'   => 'recipe_category',
+		'hide_empty' => true,
+		'orderby'    => 'name',
+		'order'      => 'ASC',
+	);
+	if ( ! empty( $atts['category'] ) ) {
+		$term_args['slug'] = sanitize_title( $atts['category'] );
+	}
+
+	$terms = get_terms( $term_args );
+	if ( is_wp_error( $terms ) ) {
+		$terms = array();
+	}
+
+	$sections = array();
+
+	foreach ( $terms as $term ) {
+		$posts = get_posts(
+			array(
+				'post_type'      => 'recipe',
+				'post_status'    => 'publish',
+				'posts_per_page' => -1,
+				'orderby'        => 'title',
+				'order'          => 'ASC',
+				'tax_query'      => array(
+					array(
+						'taxonomy' => 'recipe_category',
+						'field'    => 'term_id',
+						'terms'    => $term->term_id,
+					),
+				),
+			)
+		);
+		if ( ! empty( $posts ) ) {
+			$sections[] = array(
+				'slug'  => $term->slug,
+				'name'  => $term->name,
+				'posts' => $posts,
+			);
+		}
+	}
+
+	// Include uncategorized recipes when showing all categories
+	if ( empty( $atts['category'] ) ) {
+		$uncategorized = get_posts(
+			array(
+				'post_type'      => 'recipe',
+				'post_status'    => 'publish',
+				'posts_per_page' => -1,
+				'orderby'        => 'title',
+				'order'          => 'ASC',
+				'tax_query'      => array(
+					array(
+						'taxonomy' => 'recipe_category',
+						'operator' => 'NOT EXISTS',
+					),
+				),
+			)
+		);
+		if ( ! empty( $uncategorized ) ) {
+			$sections[] = array(
+				'slug'  => 'allgemein',
+				'name'  => 'Allgemein',
+				'posts' => $uncategorized,
+			);
+		}
+	}
+
+	if ( empty( $sections ) ) {
+		return '<p>Noch keine Rezepte vorhanden.</p>';
+	}
+
+	$show_nav = filter_var( $atts['show_nav'], FILTER_VALIDATE_BOOLEAN ) && count( $sections ) > 1;
+
+	ob_start();
+	?>
+	<div class="witzleb-recipe-index">
+		<?php if ( $show_nav ) : ?>
+			<ul class="witzleb-category-nav" aria-label="Rezept-Kategorien">
+				<?php foreach ( $sections as $section ) : ?>
+					<li>
+						<a href="#rezept-kategorie-<?php echo esc_attr( $section['slug'] ); ?>">
+							<?php echo esc_html( $section['name'] ); ?>
+						</a>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		<?php endif; ?>
+
+		<?php foreach ( $sections as $section ) : ?>
+			<section class="witzleb-category-section">
+				<h2 id="rezept-kategorie-<?php echo esc_attr( $section['slug'] ); ?>" class="witzleb-category-heading">
+					<?php echo esc_html( $section['name'] ); ?>
+				</h2>
+				<div class="witzleb-recipe-grid">
+					<?php foreach ( $section['posts'] as $recipe_post ) : ?>
+						<?php
+						$post_id = $recipe_post->ID;
+						$intro   = get_post_meta( $post_id, '_witzleb_intro', true );
+						$preview = trim( wp_strip_all_tags( (string) $intro ) );
+						if ( '' === $preview && ! empty( $recipe_post->post_excerpt ) ) {
+							$preview = trim( wp_strip_all_tags( $recipe_post->post_excerpt ) );
+						}
+						?>
+						<a class="witzleb-recipe-card" href="<?php echo esc_url( get_permalink( $post_id ) ); ?>">
+							<div class="witzleb-recipe-card-thumb">
+								<?php if ( has_post_thumbnail( $post_id ) ) : ?>
+									<?php echo get_the_post_thumbnail( $post_id, 'medium_large', array( 'loading' => 'lazy' ) ); ?>
+								<?php else : ?>
+									<div class="witzleb-recipe-card-placeholder">Kein Bild</div>
+								<?php endif; ?>
+							</div>
+							<div class="witzleb-recipe-card-body">
+								<h3 class="witzleb-recipe-card-title"><?php echo esc_html( get_the_title( $post_id ) ); ?></h3>
+								<?php if ( '' !== $preview ) : ?>
+									<p class="witzleb-recipe-card-excerpt"><?php echo esc_html( $preview ); ?></p>
+								<?php endif; ?>
+							</div>
+						</a>
+					<?php endforeach; ?>
+				</div>
+			</section>
+		<?php endforeach; ?>
+	</div>
+	<?php
+	return ob_get_clean();
+}
+add_shortcode( 'witzleb_recipes', 'witzleb_recipes_index_shortcode' );

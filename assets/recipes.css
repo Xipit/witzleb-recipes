@@ -226,3 +226,116 @@
 		flex: 1 1 auto;
 	}
 }
+
+/* Categorized Recipe Index Shortcode: [witzleb_recipes] */
+.witzleb-recipe-index {
+	--wr-accent: #ff4e4e;
+	--wr-muted: #767676;
+	--wr-border: rgba(128, 128, 128, 0.25);
+}
+
+.witzleb-category-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 2rem 0;
+	padding: 0;
+	list-style: none;
+}
+
+.witzleb-category-nav a {
+	display: inline-block;
+	padding: 4px 12px;
+	border: 1px solid var(--wr-border);
+	border-radius: 999px;
+	text-decoration: none;
+	font-size: 0.9em;
+	color: inherit;
+	transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.witzleb-category-nav a:hover {
+	border-color: var(--wr-accent);
+	color: var(--wr-accent);
+}
+
+.witzleb-category-section {
+	margin-bottom: 2.5rem;
+}
+
+.witzleb-category-heading {
+	margin: 0 0 1rem 0;
+	padding-bottom: 0.35rem;
+	border-bottom: 2px solid var(--wr-accent);
+	scroll-margin-top: 2rem;
+}
+
+.witzleb-recipe-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 20px;
+}
+
+.witzleb-recipe-card {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--wr-border);
+	border-radius: 6px;
+	overflow: hidden;
+	text-decoration: none;
+	color: inherit;
+	transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.witzleb-recipe-card:hover {
+	transform: translateY(-2px);
+	border-color: var(--wr-accent);
+}
+
+.witzleb-recipe-card-thumb {
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	background: rgba(128, 128, 128, 0.1);
+}
+
+.witzleb-recipe-card-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.witzleb-recipe-card-placeholder {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--wr-muted);
+	font-size: 0.9em;
+}
+
+.witzleb-recipe-card-body {
+	padding: 14px 16px 16px 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.witzleb-recipe-card-title {
+	margin: 0;
+	font-size: 1.1em;
+	line-height: 1.3;
+}
+
+.witzleb-recipe-card-excerpt {
+	margin: 0;
+	font-size: 0.9em;
+	line-height: 1.45;
+	color: var(--wr-muted);
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
